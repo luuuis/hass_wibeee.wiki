@@ -8,3 +8,5 @@ logger:
   logs:
     custom_components.wibeee: info
 ```
+
+Possible log levels: `info`, `debug`, `warn`, `error`.
