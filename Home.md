@@ -3,3 +3,4 @@
 
 ## Index
 * [Device Compatibility](Device-Compatibility)
+* [Troubleshooting](Troubleshooting)
