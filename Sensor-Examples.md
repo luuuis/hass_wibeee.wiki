@@ -11,9 +11,9 @@ the grid) we need to create a new [Template sensor](https://www.home-assistant.i
 
 We also create two separate sensors for integrations that expect non-negative numbers, one for importing from 
 the grid and another for exporting to the grid. We will end up with three sensors::
-- `grid_import_export_power`the apparent power (positive or negative depending on energy flow from or to the grid)
-- `grid_import_power` the apparent power when importing from the grid (0 otherwise)
-- `grid_export_power` the apparent power when exporting to the grid (0 otherwise)
+- `grid_import_export_power`the active power (positive or negative depending on energy flow from or to the grid)
+- `grid_import_power` the active power when importing from the grid (0 otherwise)
+- `grid_export_power` the active power when exporting to the grid (0 otherwise)
 
 In the examples below make sure to substitute `phase4` for the desired phase.
 
