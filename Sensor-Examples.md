@@ -18,32 +18,37 @@ the grid and another for exporting to the grid. We will end up with three sensor
 In the examples below make sure to substitute `phase4` for the desired phase.
 
 ```yaml
-sensor:
-  - platform: template
-    sensors:
-      #####################
-      # Power sensors (W) #
-      #####################
-      grid_import_export_power:   
+template:
+  sensor:
+    - unique_id: grid_import_export_power
+      device_class: power
+      unit_of_measurement: 'W'
+      state_class: measurement
+      state: >-
+        {% if states('sensor.wibeee_phase4_power_factor') | float < 0 %}
+          {{ states('sensor.wibeee_phase4_active_power') | float * -1 | round(0) }}
+        {% else %}
+          {{ states('sensor.wibeee_phase4_active_power') | float | round(0) }}
+        {% endif %}
+      availability: "{{ not states('sensor.wibeee_phase4_active_power') in ('unavailable', 'unknown') and not states('sensor.wibeee_phase4_power_factor') in ('unavailable', 'unknown') }}"
+      attributes:
         friendly_name: "Grid import(+) or export(-) power"
-        device_class: power
-        unit_of_measurement: 'W'
-        value_template: >-
-            {% if states('sensor.wibeee_phase4_power_factor') | float < 0 %}
-              {{ states('sensor.wibeee_phase4_active_power') | float * -1 | round(0) }}
-            {% else %}
-              {{ states('sensor.wibeee_phase4_active_power') | float | round(0) }}
-            {% endif %}
-      grid_import_power:
+    - unique_id: grid_import_power
+      device_class: power
+      unit_of_measurement: 'W'
+      state_class: measurement
+      state: "{{ [states('sensor.template_grid_import_export_power') | float, 0] | max | round(0) }}"
+      availability: "{{ not states('sensor.template_grid_import_export_power') in ('unavailable', 'unknown') }}"
+      attributes:
         friendly_name: "Grid import power"
-        device_class: power
-        unit_of_measurement: 'W'
-        value_template: "{{ [states('sensor.grid_import_export_power') | float, 0] | max | round(0) }}"
-      grid_export_power:
+    - unique_id: grid_export_power
+      device_class: power
+      unit_of_measurement: 'W'
+      state_class: measurement
+      state: "{{ [states('sensor.template_grid_import_export_power') | float, 0] | min | abs | round(0) }}"
+      availability: "{{ not states('sensor.template_grid_import_export_power') in ('unavailable', 'unknown') }}"
+      attributes:
         friendly_name: "Grid export power"
-        device_class: power
-        unit_of_measurement: 'W'
-        value_template: "{{ [states('sensor.grid_import_export_power') | float, 0] | min | abs | round(0) }}"
 ```
 
 ## Energy sensors
