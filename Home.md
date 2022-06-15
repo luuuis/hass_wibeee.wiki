@@ -3,4 +3,5 @@
 
 ## Index
 * [Device Compatibility](Device-Compatibility)
+* [Sensor Examples](Sensor-Examples)
 * [Troubleshooting](Troubleshooting)
