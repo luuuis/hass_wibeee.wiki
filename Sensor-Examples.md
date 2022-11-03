@@ -63,12 +63,12 @@ sensor:
   # Energy sensors (kWh) #
   ########################
   - platform: integration
-    source: sensor.grid_import_power
+    source: sensor.template_grid_import_power
     name: grid_import_energy
     unit_prefix: k
     round: 2
   - platform: integration
-    source: sensor.grid_export_power
+    source: sensor.template_grid_export_power
     name: grid_export_energy
     unit_prefix: k
     round: 2
