@@ -65,11 +65,13 @@ sensor:
     source: sensor.template_grid_import_power
     name: grid_import_energy
     unit_prefix: k
+    method: left
     round: 2
   - platform: integration
     source: sensor.template_grid_export_power
     name: grid_export_energy
     unit_prefix: k
+    method: left
     round: 2
 ```
 
