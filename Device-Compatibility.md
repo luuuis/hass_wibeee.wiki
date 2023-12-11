@@ -7,6 +7,7 @@ The following devices have been reported to work with the Home Assistant: Wibeee
 | Wibeee Box Mono      | 3.4.634  | ✅      | Working fine with 2s polling interval.                                     |
 |  ↳                   | 4.4.124  | ✅      | Using polling interval lower than 15s may make the device become unstable. |
 |  ↳                   | 4.4.157  | ✅      | Device can report incorrect (absurd) energy values, see [#35](https://github.com/luuuis/hass_wibeee/issues/35). |
+|  ↳                   | 4.4.171  | ❌      | Possible issue, see [#68](https://github.com/luuuis/hass_wibeee/issues/68) |
 | Wibeee Box TRI       | 4.4.124  | ✅      | Using polling interval lower than 15s may make the device become unstable. |
 |  ↳                   | 4.4.163  | ✅      | Stable with 60s polling interval and push support for real-time updates.   |
 |  ↳                   | 4.4.167  | ✅      | |
