@@ -12,3 +12,4 @@ The following devices have been reported to work with the Home Assistant: Wibeee
 |  ↳                   | 4.4.163  | ✅      | Stable with 60s polling interval and push support for real-time updates.   |
 |  ↳                   | 4.4.167  | ✅      | |
 |  ↳                   | 4.4.171  | ✅      | >= v3.4.0 |
+| Wibeee One           | 3.3.130  | ❌      | Device not pushing data to Server URL, see [#175](https://github.com/luuuis/hass_wibeee/issues/175). |
